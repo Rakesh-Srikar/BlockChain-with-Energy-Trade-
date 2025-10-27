@@ -23,11 +23,13 @@ describe("EnergyTrade", function () {
     const EnergyTrade = await ethers.getContractFactory("EnergyTrade");
     // Deploy a new instance of the contract.
     energyTrade = await EnergyTrade.deploy();
+    // Wait for deployment to be mined (works well with ethers v6 + Hardhat)
+    await energyTrade.waitForDeployment();
   });
 
   // Test case 1: Test the offer creation functionality.
   it("Should allow a user to create a new energy offer", async function () {
-    const amount = 100; // 100 Watt-hours
+  const amount = 100n; // 100 Watt-hours (BigInt for ethers v6/Hardhat)
     const price = ethers.parseEther("0.1"); // Price is 0.1 ETH in Wei
 
     // 'owner' account calls the createOffer function.
@@ -46,7 +48,7 @@ describe("EnergyTrade", function () {
 
   // Test case 2: Test the complete buying process.
   it("Should allow a user to buy an energy offer", async function () {
-    const amount = 100;
+  const amount = 100n;
     const price = ethers.parseEther("0.1");
 
     // Step 1: Owner creates the offer first.
